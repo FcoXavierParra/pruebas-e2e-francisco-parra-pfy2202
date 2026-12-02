@@ -20,8 +20,8 @@ module.exports = {
     "!src/mocks/browser.js", // registra el Service Worker: solo existe en el navegador
   ],
   coverageReporters: ["text", "text-summary", "html"],
-  // La pauta exige al menos 50 % en sentencias, funciones y líneas: si no se alcanza, npm test falla
+  // S7 exige al menos 60 % en sentencias, funciones y líneas: si no se alcanza, npm test falla
   coverageThreshold: {
-    global: { statements: 50, functions: 50, lines: 50 },
+    global: { statements: 60, functions: 60, lines: 60 },
   },
 };

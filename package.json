@@ -1,5 +1,5 @@
 {
-  "name": "pruebas-unitarias-pfy2202-s6",
+  "name": "pruebas-e2e-pfy2202-s7",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "jest --coverage"
+    "test": "jest --coverage",
+    "e2e": "start-server-and-test dev http://localhost:5173 \"cypress run\"",
+    "e2e:open": "start-server-and-test dev http://localhost:5173 \"cypress open\""
   },
   "dependencies": {
     "@apollo/client": "^4.3.8",
@@ -27,11 +29,13 @@
     "@vitejs/plugin-react": "^5.2.0",
     "autoprefixer": "^10.4.21",
     "babel-jest": "^30.5.2",
+    "cypress": "^16.5.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "jest-fixed-jsdom": "^0.0.11",
     "msw": "^2.15.0",
     "postcss": "^8.5.6",
+    "start-server-and-test": "^3.0.13",
     "tailwindcss": "^3.4.19",
     "vite": "^7.3.7"
   },
