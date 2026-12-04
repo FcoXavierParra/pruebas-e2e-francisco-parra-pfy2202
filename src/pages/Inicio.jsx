@@ -61,10 +61,12 @@ function Inicio() {
 
           {visibles.length === 0 ? (
             <div className="tarjeta py-10 text-center">
-              <p className="mb-4 text-gray-600">No hay destinos en {pais}.</p>
-              <Boton variante="secundario" onClick={() => setPais("")}>
-                Ver todos los destinos
-              </Boton>
+              <p className="mb-4 text-gray-600">{pais ? `No hay destinos en ${pais}.` : "No hay destinos disponibles."}</p>
+              {pais && (
+                <Boton variante="secundario" onClick={() => setPais("")}>
+                  Ver todos los destinos
+                </Boton>
+              )}
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

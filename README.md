@@ -13,13 +13,13 @@
 
 ### Jest y React Testing Library (`npm test`)
 
-102 pruebas en 18 archivos, todas aprobadas. Cobertura medida sobre todo el código de la aplicación:
+104 pruebas en 18 archivos, todas aprobadas. Cobertura medida sobre todo el código de la aplicación:
 
 | Métrica | Exigido (S7) | Obtenido |
 |---|---|---|
-| Sentencias (Stmts) | ≥ 60 % | **99,06 %** (319 / 322) |
-| Funciones (Funcs) | ≥ 60 % | **98,31 %** (117 / 119) |
-| Líneas (Lines) | ≥ 60 % | **99,26 %** (271 / 273) |
+| Sentencias (Stmts) | ≥ 60 % | **99,07 %** (322 / 325) |
+| Funciones (Funcs) | ≥ 60 % | **98,33 %** (118 / 120) |
+| Líneas (Lines) | ≥ 60 % | **99,27 %** (274 / 276) |
 
 El umbral de 60 % es obligatorio en [jest.config.cjs](jest.config.cjs): si una métrica baja, `npm test` falla.
 
@@ -50,7 +50,7 @@ npm run e2e:open  # interfaz de Cypress para ver cada prueba paso a paso
 ## Estructura de pruebas
 
 ```
-src/test/            pruebas Jest + RTL + MSW (102 pruebas)
+src/test/            pruebas Jest + RTL + MSW (104 pruebas)
   api/               REST, GraphQL, caché, errores
   componentes/       tarjetas, mensajes de error, estados de carga, panel de pruebas
   hooks/             useConsulta
@@ -78,7 +78,7 @@ Después de cualquier cambio, ejecutar `npm test` y `npm run e2e`. Si una prueba
 
 ## Hallazgos
 
-Durante la revisión se encontró un defecto documentado en [docs/hallazgos.md](docs/hallazgos.md): en la ficha de un destino, "Reintentar" tras un error del servidor no vuelve a pedir los vuelos y hoteles.
+Durante las pruebas se encontraron dos hallazgos, ambos corregidos y cubiertos por pruebas. Están documentados en [docs/hallazgos.md](docs/hallazgos.md): el reintento de la ficha de un destino ahora recupera también vuelos y hoteles con un solo clic, y el mensaje de lista vacía sin filtro ya es completo.
 
 ## Decisiones técnicas
 

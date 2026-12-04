@@ -1,28 +1,27 @@
 # Hallazgos de las pruebas
 
-## H1 · "Reintentar" en la ficha no recupera vuelos ni hoteles
+| # | Hallazgo | Estado | Prueba que lo cubre |
+|---|---|---|---|
+| H1 | En la ficha, un solo "Reintentar" no recuperaba vuelos ni hoteles | Corregido | `src/test/integracion/recuperacion.test.jsx` |
+| H2 | Texto incompleto cuando no hay destinos y no hay filtro | Corregido | `src/test/integracion/recuperacion.test.jsx` |
 
-**Estado:** abierto. No corregido. Prueba omitida en la suite hasta resolverlo.
+## H1 · Un solo "Reintentar" no recuperaba vuelos ni hoteles
 
-**Pasos para reproducir (jsdom, Jest + MSW):**
-1. Escenario "Error del servidor" (`error500`) y abrir `/destinos/cusco`.
-2. La ficha muestra la alerta "El servidor no está disponible" con el botón "Reintentar".
-3. Cambiar el escenario a "Normal" y pulsar "Reintentar".
+**Pasos para reproducir (escenario "Error del servidor", ficha de Cusco):**
+1. La ficha muestra la alerta "El servidor no está disponible" con "Reintentar". Es el error de la ficha (REST).
+2. Cambiar el escenario a "Normal" y pulsar "Reintentar".
+3. La ficha carga, pero aparece un **segundo** aviso de error para vuelos y hoteles, con su propio "Reintentar".
 
-**Resultado observado:** se repite la petición REST de la ficha (`GET /api/destinos/cusco`, 200), pero no se envía ninguna consulta GraphQL (`POST /graphql`). Vuelos y hoteles no aparecen y la alerta sigue visible.
+**Causa:** la ficha y la consulta GraphQL de vuelos y hoteles se piden por separado. El botón de la ficha solo volvía a pedir la ficha REST, y el error de vuelos y hoteles no se mostraba hasta que la ficha cargaba. Para el visitante, la recuperación requería dos clics.
 
-**Causa probable:** en [src/pages/Destino.jsx](../src/pages/Destino.jsx), el botón de la alerta de GraphQL llama a `refetch()` de `useQuery`. La petición GraphQL no se reenvía tras el error. No está confirmado; falta revisar el comportamiento de `refetch` tras un error en Apollo Client 4.
+**Diagnóstico corregido:** una primera versión de este hallazgo decía que el segundo "Reintentar" no reenviaba la consulta GraphQL. Esa conclusión era incorrecta: al pulsar el segundo botón, la consulta sí se envía y responde 200.
 
-**Alcance:** solo afecta a la consulta GraphQL de vuelos y hoteles. El reintento del listado de destinos (REST) funciona y está cubierto en E2E-4.
-
-**Siguiente paso:** decidir si se corrige la aplicación. Si se corrige, se agrega la prueba de Jest que hoy está omitida y, si aplica, una E2E.
+**Corrección:** en [src/pages/Destino.jsx](../src/pages/Destino.jsx), los dos botones "Reintentar" de la ficha llaman a `reintentarTodo`, que vuelve a pedir la ficha y también los vuelos y hoteles.
 
 ## H2 · Texto incompleto cuando no hay destinos y no hay filtro
 
-**Estado:** abierto. No corregido. La prueba de lista vacía no fija este texto.
+**Dónde:** [src/pages/Inicio.jsx](../src/pages/Inicio.jsx).
 
-**Dónde:** [src/pages/Inicio.jsx](../src/pages/Inicio.jsx), mensaje `No hay destinos en {pais}.`
+**Resultado anterior:** si la lista de destinos llegaba vacía y el filtro estaba en "Todos los países", el mensaje mostraba "No hay destinos en .".
 
-**Resultado observado:** si la lista de destinos llega vacía y el filtro de país está en "Todos los países", el mensaje queda como "No hay destinos en .". Solo ocurre si el backend responde una lista vacía, porque con datos el filtro solo ofrece países existentes.
-
-**Siguiente paso:** mostrar un texto distinto cuando `pais` está vacío, por ejemplo "No hay destinos disponibles.", y agregar la prueba con ese texto exacto.
+**Corrección:** sin filtro, el mensaje es "No hay destinos disponibles." y no muestra el botón "Ver todos los destinos", que no tiene sentido sin filtro activo. Con filtro, el mensaje nombra el país y el botón se mantiene.

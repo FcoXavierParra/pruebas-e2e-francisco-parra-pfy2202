@@ -54,12 +54,19 @@ function Destino() {
   const opciones = (data ?? previousData)?.opcionesDestino;
   const sentido = ORDENES[orden].sentido;
 
+  // Reintentar desde la ficha vuelve a pedir la ficha y también vuelos y hoteles,
+  // así un solo botón recupera toda la página (antes, los vuelos y hoteles necesitaban un segundo botón)
+  const reintentarTodo = () => {
+    ficha.reintentar();
+    refetch();
+  };
+
   if (ficha.cargando) return <EstadoCarga texto="Cargando destino..." intento={ficha.intento} />;
 
   // Sin ficha no hay nada que mostrar: se explica la falla (destino inexistente, servidor, red)
   if (!ficha.datos) {
     return (
-      <MensajeError error={ficha.error} onReintentar={ficha.reintentar}>
+      <MensajeError error={ficha.error} onReintentar={reintentarTodo}>
         <Boton variante="secundario" to="/">
           Ver todos los destinos
         </Boton>
@@ -75,7 +82,7 @@ function Destino() {
         ← Todos los destinos
       </Link>
 
-      {ficha.error && <AvisoDatosGuardados error={ficha.error} onReintentar={ficha.reintentar} />}
+      {ficha.error && <AvisoDatosGuardados error={ficha.error} onReintentar={reintentarTodo} />}
 
       <header className="tarjeta mb-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-marca">{destino.pais}</p>
