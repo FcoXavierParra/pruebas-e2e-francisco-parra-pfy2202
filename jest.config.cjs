@@ -20,6 +20,9 @@ module.exports = {
     "!src/mocks/browser.js", // registra el Service Worker: solo existe en el navegador
   ],
   coverageReporters: ["text", "text-summary", "html"],
+  // Las pruebas de integración esperan respuestas con tiempos (findBy*, 4 s). Con muchos procesos en paralelo
+  // y poca memoria libre fallan por tiempo; con 2 procesos la suite pasa de forma estable.
+  maxWorkers: 2,
   // S7 exige al menos 60 % en sentencias, funciones y líneas: si no se alcanza, npm test falla
   coverageThreshold: {
     global: { statements: 60, functions: 60, lines: 60 },

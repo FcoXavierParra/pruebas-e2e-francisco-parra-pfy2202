@@ -13,13 +13,13 @@
 
 ### Jest y React Testing Library (`npm test`)
 
-98 pruebas en 15 archivos, todas aprobadas. Cobertura medida sobre todo el código de la aplicación:
+102 pruebas en 18 archivos, todas aprobadas. Cobertura medida sobre todo el código de la aplicación:
 
 | Métrica | Exigido (S7) | Obtenido |
 |---|---|---|
-| Sentencias (Stmts) | ≥ 60 % | **98,13 %** (316 / 322) |
-| Funciones (Funcs) | ≥ 60 % | **97,47 %** (116 / 119) |
-| Líneas (Lines) | ≥ 60 % | **98,53 %** (269 / 273) |
+| Sentencias (Stmts) | ≥ 60 % | **99,06 %** (319 / 322) |
+| Funciones (Funcs) | ≥ 60 % | **98,31 %** (117 / 119) |
+| Líneas (Lines) | ≥ 60 % | **99,26 %** (271 / 273) |
 
 El umbral de 60 % es obligatorio en [jest.config.cjs](jest.config.cjs): si una métrica baja, `npm test` falla.
 
@@ -50,7 +50,7 @@ npm run e2e:open  # interfaz de Cypress para ver cada prueba paso a paso
 ## Estructura de pruebas
 
 ```
-src/test/            pruebas Jest + RTL + MSW (98 pruebas)
+src/test/            pruebas Jest + RTL + MSW (102 pruebas)
   api/               REST, GraphQL, caché, errores
   componentes/       tarjetas, mensajes de error, estados de carga, panel de pruebas
   hooks/             useConsulta
@@ -62,6 +62,23 @@ cypress/
 cypress.config.js    URL base y configuración de Cypress
 docs/evidencias/e2e/ capturas de cada flujo E2E
 ```
+
+## Mantenimiento de las pruebas
+
+Las pruebas E2E dependen de textos y etiquetas de la interfaz. Cuando se cambie la aplicación, revisar:
+
+| Si cambia... | Actualizar |
+|---|---|
+| Nombres de destinos, vuelos u hoteles de [datos.js](src/mocks/datos.js) | Textos esperados en `cypress/e2e/` |
+| Textos de error o botones (`Reintentar`, `El servidor no está disponible`) | `04-error-servidor-y-reintento.cy.js` y `src/test/` |
+| Etiquetas de los filtros ("Filtrar por país", "Solo opciones disponibles") | `01` y `03` |
+| Un escenario del simulador (`ESCENARIOS` en [simulacion.js](src/mocks/simulacion.js)) | `elegirEscenario` en `cypress/support/comandos.js` |
+
+Después de cualquier cambio, ejecutar `npm test` y `npm run e2e`. Si una prueba falla por un texto que cambió, actualizar el texto; si falla por un comportamiento, revisar la aplicación.
+
+## Hallazgos
+
+Durante la revisión se encontró un defecto documentado en [docs/hallazgos.md](docs/hallazgos.md): en la ficha de un destino, "Reintentar" tras un error del servidor no vuelve a pedir los vuelos y hoteles.
 
 ## Decisiones técnicas
 
