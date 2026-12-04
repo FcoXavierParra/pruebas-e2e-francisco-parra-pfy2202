@@ -10,7 +10,7 @@ import { ajustes, conTiempoMaximo, REINTENTOS } from "../cliente";
 
 // fetch con tiempo máximo y cancelación real, con la misma función que el cliente REST.
 // Si Apollo cancela la consulta (por ejemplo, al desmontar la página), la petición también se cancela.
-function fetchConTiempoMaximo(url, opciones = {}) {
+export function fetchConTiempoMaximo(url, opciones = {}) {
   const controlador = new AbortController();
   opciones.signal?.addEventListener("abort", () => controlador.abort());
   return conTiempoMaximo(
@@ -22,7 +22,7 @@ function fetchConTiempoMaximo(url, opciones = {}) {
 
 // Un error GraphQL (CombinedGraphQLErrors) no se reintenta: repetir la misma consulta daría el mismo resultado.
 // Un 5xx, una falla de red o un tiempo agotado sí pueden ser pasajeros.
-const esReintentable = (error) => {
+export const esReintentable = (error) => {
   if (CombinedGraphQLErrors.is(error)) return false;
   if (error instanceof ServerError) return error.statusCode >= 500;
   return true;

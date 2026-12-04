@@ -13,11 +13,11 @@
 
 ### Jest y React Testing Library (`npm test`)
 
-104 pruebas en 18 archivos, todas aprobadas. Cobertura medida sobre todo el código de la aplicación:
+113 pruebas en 19 archivos, todas aprobadas. Cobertura medida sobre todo el código de la aplicación:
 
 | Métrica | Exigido (S7) | Obtenido |
 |---|---|---|
-| Sentencias (Stmts) | ≥ 60 % | **99,07 %** (322 / 325) |
+| Sentencias (Stmts) | ≥ 60 % | **99,38 %** (323 / 325) |
 | Funciones (Funcs) | ≥ 60 % | **98,33 %** (118 / 120) |
 | Líneas (Lines) | ≥ 60 % | **99,27 %** (274 / 276) |
 
@@ -50,7 +50,7 @@ npm run e2e:open  # interfaz de Cypress para ver cada prueba paso a paso
 ## Estructura de pruebas
 
 ```
-src/test/            pruebas Jest + RTL + MSW (104 pruebas)
+src/test/            pruebas Jest + RTL + MSW (113 pruebas)
   api/               REST, GraphQL, caché, errores
   componentes/       tarjetas, mensajes de error, estados de carga, panel de pruebas
   hooks/             useConsulta
