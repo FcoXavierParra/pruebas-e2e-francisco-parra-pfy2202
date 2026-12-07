@@ -9,17 +9,19 @@ import { consultar, leerCache } from "../api/cache";
 //   error         ErrorApi si la petición falló
 //   reintentar()  vuelve a pedir los datos al servidor
 export function useConsulta({ clave, pedir }) {
-  const [estado, setEstado] = useState(() => estadoInicial(clave));
   const [version, setVersion] = useState(0);
+  const [estado, setEstado] = useState(() => estadoAlCambiar(clave, 0));
+  const [origen, setOrigen] = useState({ clave, version: 0 });
+
+  // Al cambiar la clave o al pedir de nuevo, el estado se reinicia durante el render
+  // (patrón recomendado por React para ajustar estado ante cambios de props, sin efectos)
+  if (origen.clave !== clave || origen.version !== version) {
+    setOrigen({ clave, version });
+    setEstado(estadoAlCambiar(clave, version));
+  }
 
   useEffect(() => {
-    const enCache = leerCache(clave);
     const forzar = version > 0;
-    setEstado({
-      ...estadoInicial(clave),
-      cargando: !enCache,
-      actualizando: Boolean(enCache) && (!enCache.fresco || forzar),
-    });
 
     // "vigente" evita aplicar una respuesta que llegó tarde: si el usuario ya cambió de
     // destino o salió de la página, ese resultado se descarta
@@ -41,7 +43,15 @@ export function useConsulta({ clave, pedir }) {
   return { ...estado, reintentar };
 }
 
-function estadoInicial(clave) {
+// Estado con que se muestra la consulta: lo guardado en caché (si hay) mientras se pide una versión nueva
+function estadoAlCambiar(clave, version) {
   const enCache = leerCache(clave);
-  return { datos: enCache?.datos ?? null, cargando: !enCache, actualizando: false, intento: 1, error: null };
+  const forzar = version > 0;
+  return {
+    datos: enCache?.datos ?? null,
+    cargando: !enCache,
+    actualizando: Boolean(enCache) && (!enCache.fresco || forzar),
+    intento: 1,
+    error: null,
+  };
 }

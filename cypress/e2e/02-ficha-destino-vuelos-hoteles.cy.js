@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 // E2E 2: el visitante elige un destino y ve su ficha con vuelos y hoteles (REST + GraphQL).
 
 describe("Ficha de destino con vuelos y hoteles", () => {

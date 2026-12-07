@@ -17,9 +17,9 @@
 
 | Métrica | Exigido (S7) | Obtenido |
 |---|---|---|
-| Sentencias (Stmts) | ≥ 60 % | **99,38 %** (323 / 325) |
+| Sentencias (Stmts) | ≥ 60 % | **99,38 %** (324 / 326) |
 | Funciones (Funcs) | ≥ 60 % | **98,33 %** (118 / 120) |
-| Líneas (Lines) | ≥ 60 % | **99,27 %** (274 / 276) |
+| Líneas (Lines) | ≥ 60 % | **99,27 %** (275 / 277) |
 
 El umbral de 60 % es obligatorio en [jest.config.cjs](jest.config.cjs): si una métrica baja, `npm test` falla.
 
@@ -45,6 +45,7 @@ npm install
 npm test          # Jest con cobertura (tabla en consola + informe en coverage/index.html)
 npm run e2e       # levanta Vite en http://localhost:5173 y ejecuta las 4 pruebas E2E
 npm run e2e:open  # interfaz de Cypress para ver cada prueba paso a paso
+npm run lint      # ESLint sobre todo el proyecto (configuración en eslint.config.js)
 ```
 
 ## Estructura de pruebas

@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 // E2E 3: el visitante oculta vuelos y hoteles agotados con el filtro "Solo opciones disponibles".
 
 describe("Filtro de opciones disponibles en un destino", () => {

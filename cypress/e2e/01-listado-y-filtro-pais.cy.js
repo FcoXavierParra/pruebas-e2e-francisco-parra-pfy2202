@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 // E2E 1: el visitante explora destinos y filtra por país.
 
 describe("Listado de destinos y filtro por país", () => {

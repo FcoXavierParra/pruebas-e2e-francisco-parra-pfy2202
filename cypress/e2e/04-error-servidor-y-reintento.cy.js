@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 // E2E 4: el servidor falla, la interfaz avisa al visitante y, cuando vuelve a responder, se recupera con "Reintentar".
 
 describe("Recuperación ante un error del servidor", () => {

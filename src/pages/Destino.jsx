@@ -20,20 +20,20 @@ const ORDENES = {
 
 const ordenarPorPrecio = (lista, campo, sentido) => [...lista].sort((a, b) => (a[campo] - b[campo]) * sentido);
 
+// Al cambiar de destino, React vuelve a montar la página (key={id}) y los filtros
+// regresan a sus valores iniciales, sin necesidad de sincronizarlos con un efecto.
 function Destino() {
   const { id } = useParams();
+  return <DestinoPagina key={id} id={id} />;
+}
+
+function DestinoPagina({ id }) {
   const ficha = useConsulta(consultasDestinos.detalle(id));
   const noExiste = ficha.error?.tipo === "no-encontrado";
 
   // Filtros de la página: viven en estado local (useState) y cambian la consulta o el orden
   const [soloDisponibles, setSoloDisponibles] = useState(false);
   const [orden, setOrden] = useState("precio-asc");
-
-  // Al cambiar de destino, los filtros vuelven a sus valores iniciales
-  useEffect(() => {
-    setSoloDisponibles(false);
-    setOrden("precio-asc");
-  }, [id]);
 
   // El título de la pestaña muestra el destino cargado; al salir de la página se restaura el anterior
   useEffect(() => {

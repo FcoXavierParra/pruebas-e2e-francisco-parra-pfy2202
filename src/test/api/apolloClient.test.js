@@ -2,7 +2,6 @@ import { graphql, http, HttpResponse } from "msw";
 import { servidor } from "../setup";
 import { clienteGraphQL, esReintentable, fetchConTiempoMaximo } from "../../api/graphql/apolloClient";
 import { DESTINO_OPCIONES } from "../../api/graphql/consultas";
-import { cambiarEscenario } from "../../mocks/simulacion";
 import { ServerError } from "@apollo/client/errors";
 
 // Pruebas de las reglas del cliente GraphQL (src/api/graphql/apolloClient.js):
